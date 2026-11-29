@@ -1,14 +1,360 @@
+:root {
+  --bg-principal: #121212;
+  --bg-elevado: #181818;
+  --bg-hover: #242424;
+  --bg-navbar: #000000;
+  --texto-primario: #ffffff;
+  --texto-secundario: #b3b3b3;
+  --destaque: #1db954;
+  --destaque-hover: #1ed760;
+  --borda: #2a2a2a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-principal);
+  color: var(--texto-primario);
+  min-height: 100vh;
+}
+
+/* Navbar */
 .navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 24px;
-    gap: 16px; 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  gap: 16px;
+  background-color: var(--bg-navbar);
+  border-bottom: 1px solid var(--borda);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-wrap: wrap;
 }
 
 .navbar-esquerda,
 .navbar-direita {
   display: flex;
   align-items: center;
-  gap: 12px; /* espaço entre os botões e itens internos de cada lado */
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: var(--destaque);
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  margin-right: 8px;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-btn:hover,
+.nav-btn.ativo {
+  background-color: var(--bg-hover);
+  color: var(--texto-primario);
+}
+
+.barra-pesquisa input {
+  background-color: var(--bg-elevado);
+  border: 1px solid var(--borda);
+  color: var(--texto-primario);
+  padding: 9px 16px;
+  border-radius: 999px;
+  width: 240px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.barra-pesquisa input:focus {
+  border-color: var(--destaque);
+}
+
+.btn-primario {
+  background-color: var(--destaque);
+  color: #000000;
+  border: none;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primario:hover {
+  background-color: var(--destaque-hover);
+  transform: scale(1.02);
+}
+
+.btn-secundario {
+  background: transparent;
+  color: var(--texto-secundario);
+  border: 1px solid var(--borda);
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-secundario:hover {
+  color: var(--texto-primario);
+  border-color: var(--texto-primario);
+}
+
+.usuario-logado {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+/* Conteúdo Principal */
+.conteudo-principal {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+.secao-home {
+  margin-bottom: 40px;
+}
+
+.secao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.secao-topo h2 {
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.btn-mostrar-tudo {
+  background: transparent;
+  border: none;
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-mostrar-tudo:hover {
+  color: var(--texto-primario);
+  text-decoration: underline;
+}
+
+/* Grid de Cards */
+.fileira-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card-item {
+  background-color: var(--bg-elevado);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.card-item:hover {
+  background-color: var(--bg-hover);
+  transform: translateY(-3px);
+}
+
+.card-capa-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background-color: #202020;
+}
+
+.card-capa {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-artista-circular {
+  cursor: pointer;
+}
+
+.card-artista-circular .card-capa-wrapper {
+  border-radius: 50%;
+}
+
+.badge-nota,
+.badge-ano {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background-color: rgba(0, 0, 0, 0.78);
+  color: var(--destaque);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+
+.card-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-titulo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--texto-primario);
+}
+
+.card-artista {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+.card-meta {
+  font-size: 0.82rem;
+  color: var(--texto-secundario);
+}
+
+.card-album {
+  font-size: 0.82rem;
+  color: var(--texto-secundario);
+  margin-top: 2px;
+}
+
+.link-album {
+  background: transparent;
+  border: none;
+  color: var(--destaque);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.link-album:hover {
+  text-decoration: underline;
+}
+
+.card-acoes {
+  margin-top: 14px;
+}
+
+.btn-card {
+  width: 100%;
+  background-color: #2a2a2a;
+  color: var(--texto-primario);
+  border: none;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-card:hover {
+  background-color: var(--destaque);
+  color: #000000;
+}
+
+.estado-vazio {
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+  padding: 16px 0;
+}
+
+.aviso-integracao {
+  background-color: var(--bg-elevado);
+  border: 1px dashed var(--borda);
+  border-radius: 12px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.aviso-integracao p {
+  color: var(--texto-secundario);
+  line-height: 1.5;
+}
+
+/* Estilos básicos para auth.html */
+.container-auth {
+  max-width: 400px;
+  margin: 64px auto;
+  padding: 28px;
+  background-color: var(--bg-elevado);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+
+.container-auth h1 {
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+}
+
+.container-auth form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.container-auth input {
+  background-color: var(--bg-principal);
+  border: 1px solid var(--borda);
+  color: var(--texto-primario);
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.container-auth button[type="submit"] {
+  background-color: var(--destaque);
+  color: #000000;
+  border: none;
+  font-weight: 700;
+  padding: 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.container-auth p button {
+  background: transparent;
+  border: none;
+  color: var(--destaque);
+  font-weight: 600;
+  cursor: pointer;
 }

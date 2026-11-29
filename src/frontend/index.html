@@ -10,7 +10,7 @@
   <header class="navbar">
     <div class="navbar-esquerda">
       <a href="#inicio" id="nav-inicio" class="logo">Escutify</a>
-      <button type="button" id="btn-inicio" class="nav-btn">Início</button>
+      <button type="button" id="btn-inicio" class="nav-btn ativo">Início</button>
       <button type="button" id="btn-albuns" class="nav-btn">Álbuns</button>
       <button type="button" id="btn-cadastrar" class="nav-btn">Cadastrar</button>
 
@@ -29,22 +29,60 @@
       <button type="button" id="btn-logar" class="btn-primario">Entrar</button>
     </div>
   </header>
-  <div class="secao-home">
-    <div class="secao-topo">
-      <h2>Músicas em alta</h2>
-      <button type="button" id="btn-mostrar-musicas" class="btn-mostrar-tudo">Mostrar tudo</button>    
-    </div>
-    <div id="lista-musicas" class="fileira-cards"></div>
-  </div>
 
-  <div class="secao-home">
-    <div class="secao-topo">
-      <h2>Artistas populares</h2>
-      <button type="button" id="btn-mostrar-artistas" class="btn-mostrar-tudo">Mostrar tudo</button>
-    </div>
-    <div id="lista-artistas" class="fileira-cards"></div>
-  </div>
+  <main class="conteudo-principal">
+    <!-- TELA 1: Catálogo de músicas (tela inicial) -->
+    <section id="tela-musicas" data-tela="musicas">
+      <div class="secao-home">
+        <div class="secao-topo">
+          <h2>Catálogo de músicas</h2>
+          <button type="button" id="btn-mostrar-musicas" class="btn-mostrar-tudo">Mostrar tudo</button>
+        </div>
+        <div id="lista-musicas" class="fileira-cards"></div>
+      </div>
 
-  <script src="script.js"></script>
+      <div class="secao-home">
+        <div class="secao-topo">
+          <h2>Artistas populares</h2>
+          <button type="button" id="btn-mostrar-artistas" class="btn-mostrar-tudo">Mostrar tudo</button>
+        </div>
+        <div id="lista-artistas" class="fileira-cards"></div>
+      </div>
+    </section>
+
+    <!-- TELA 2: Catálogo de álbuns -->
+    <section id="tela-albuns" data-tela="albuns" style="display: none;">
+      <div class="secao-home">
+        <div class="secao-topo">
+          <h2>Catálogo de álbuns</h2>
+        </div>
+        <div id="lista-albuns" class="fileira-cards"></div>
+      </div>
+    </section>
+
+    <!-- TELA 3: Cadastrar música ou álbum (Parte 2) -->
+    <section id="tela-cadastro" data-tela="cadastro" style="display: none;">
+      <div class="aviso-integracao">
+        <h2>Cadastrar música ou álbum</h2>
+        <p>Espaço reservado para a <strong>Parte 2</strong> implementar os formulários de cadastro de músicas e álbuns.</p>
+      </div>
+    </section>
+
+    <!-- TELA 4: Editar música ou álbum (Parte 2) -->
+    <section id="tela-editar" data-tela="editar" style="display: none;">
+      <div class="aviso-integracao">
+        <h2>Editar música ou álbum</h2>
+        <p>Espaço reservado para a <strong>Parte 2</strong> implementar a edição e exclusão de músicas e álbuns.</p>
+      </div>
+    </section>
+
+    <!-- TELA 5 e 6: Detalhes e Avaliações (Parte 3) -->
+    <section id="tela-detalhes" data-tela="detalhes" style="display: none;">
+      <div id="detalhes-conteudo"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
