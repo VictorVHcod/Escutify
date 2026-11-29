@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acesso - Escutify</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container-auth">
+    <section id="form-login">
+      <h1>Entrar no Escutify</h1>
+      <form>
+        <input id="form-login-email" type="email" placeholder="E-mail" required />
+        <input id="form-login-senha" type="password" placeholder="Senha" required />
+        <button type="submit">Entrar</button>
+      </form>
+      <p>Não tem conta? <button type="button" id="ir-para-cadastro">Inscrever-se</button></p>
+    </section>
+
+    <section id="form-cadastro" style="display: none;">
+      <h1>Criar conta</h1>
+      <form>
+        <input id="form-cadastro-texto" type="text" placeholder="Nome" required />
+        <input id="form-cadastro-email" type="email" placeholder="E-mail" required />
+        <input id="form-cadastro-senha" type="password" placeholder="Senha" required />
+        <button type="submit">Cadastrar</button>
+      </form>
+      <p>Já tem conta? <button type="button" id="ir-para-login">Entrar</button></p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
