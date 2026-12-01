@@ -1,0 +1,187 @@
+/* ===== Telas de cadastro e edição (Parte 2) ===== */
+
+#tela-cadastro,
+#tela-editar {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+  color: #ffffff;
+}
+
+#tela-cadastro *,
+#tela-editar * {
+  box-sizing: border-box;
+}
+
+#tela-cadastro > h2,
+#tela-editar > h2 {
+  margin: 0 0 24px;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+/* ----- cartões (formulários e seletor) ----- */
+#tela-cadastro form,
+#tela-editar form,
+#seletor-edicao {
+  background: #181818;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 28px;
+}
+
+#tela-cadastro form,
+#tela-editar form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#tela-cadastro form h3,
+#tela-editar form h3 {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #2a2a2a;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ----- campos ----- */
+#tela-cadastro .campo,
+#tela-editar .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+#tela-cadastro .linha-dupla,
+#tela-editar .linha-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+#tela-cadastro label,
+#tela-editar label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #b3b3b3;
+}
+
+#tela-cadastro input[type="text"],
+#tela-cadastro input[type="number"],
+#tela-cadastro select,
+#tela-editar input[type="text"],
+#tela-editar input[type="number"],
+#tela-editar select {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  background: #262626;
+  color: #ffffff;
+  border: 1px solid #3a3a3a;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  color-scheme: dark;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#tela-cadastro input::placeholder,
+#tela-editar input::placeholder {
+  color: #6f6f6f;
+}
+
+#tela-cadastro input:focus,
+#tela-cadastro select:focus,
+#tela-editar input:focus,
+#tela-editar select:focus {
+  border-color: #1db954;
+  box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.2);
+}
+
+/* ----- botões ----- */
+#tela-cadastro .acoes,
+#tela-editar .acoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+#tela-cadastro button,
+#tela-editar button {
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+#tela-cadastro button:active,
+#tela-editar button:active {
+  transform: scale(0.97);
+}
+
+#tela-cadastro .acoes button,
+#tela-editar .acoes button {
+  flex: 1;
+}
+
+/* verde: cadastrar, salvar e carregar */
+#tela-cadastro .btn-salvar,
+#tela-editar .btn-salvar,
+#tela-editar .btn-carregar {
+  background: #1db954;
+  color: #000000;
+  border: 1px solid #1db954;
+}
+
+#tela-cadastro .btn-salvar:hover,
+#tela-editar .btn-salvar:hover,
+#tela-editar .btn-carregar:hover {
+  background: #1ed760;
+  border-color: #1ed760;
+  box-shadow: 0 4px 14px rgba(29, 185, 84, 0.35);
+}
+
+/* vermelho: excluir */
+#tela-editar .btn-excluir {
+  background: transparent;
+  color: #ff6b6b;
+  border: 1px solid #ff6b6b;
+}
+
+#tela-editar .btn-excluir:hover {
+  background: #ff6b6b;
+  color: #000000;
+  box-shadow: 0 4px 14px rgba(255, 107, 107, 0.3);
+}
+
+/* ----- seletor de "o que editar" ----- */
+#seletor-edicao {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 16px;
+  align-items: end;
+}
+
+/* ----- celular ----- */
+@media (max-width: 520px) {
+  #tela-cadastro .linha-dupla,
+  #tela-editar .linha-dupla,
+  #seletor-edicao {
+    grid-template-columns: 1fr;
+  }
+
+  #tela-cadastro .acoes,
+  #tela-editar .acoes {
+    flex-direction: column;
+  }
+}
