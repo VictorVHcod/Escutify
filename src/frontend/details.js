@@ -470,6 +470,8 @@
         });
 
         atualizarNota(item);
+        
+        if (typeof salvarNoServidor === "function") salvarNoServidor();
 
         renderizarDetalhesParte3(tipo, id);
 

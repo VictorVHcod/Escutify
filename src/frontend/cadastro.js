@@ -1,9 +1,13 @@
 // ---------- UTIL ----------
-function irPara(idTela) {
-  document.querySelectorAll("[data-tela]").forEach((tela) => {
-    tela.style.display = "none";
-  });
-  document.getElementById(idTela).style.display = "block";
+// troca de tela pelo app.js (assim ele atualiza busca, botões do menu e catálogos)
+function irPara(nomeTela) {
+  EscutifyApp.mostrarTela(nomeTela);
+  document.getElementById("btn-editar").classList.toggle("ativo", nomeTela === "editar");
+}
+
+// manda os dados para o servidor (se o persistencia.js estiver carregado)
+function salvar() {
+  if (typeof salvarNoServidor === "function") salvarNoServidor();
 }
 
 function preencherSelectAlbums() {
@@ -56,6 +60,7 @@ formMusica.addEventListener("submit", (event) => {
 
   formMusica.reset();
   EscutifyApp.renderizarCatalogoMusicas();
+  salvar();
 });
 
 // ---------- CADASTRAR ÁLBUM ----------
@@ -83,13 +88,14 @@ formAlbum.addEventListener("submit", (event) => {
   EscutifyData.getAlbums().push(novoAlbum);
 
   formAlbum.reset();
-  EscutifyApp.renderizarCatalogoAlbuns();
   preencherSelectAlbums();
+  EscutifyApp.renderizarCatalogoAlbuns();
+  salvar();
 });
 
 // ---------- GANCHO DA EDIÇÃO ----------
 window.renderizarEdicaoParte2 = function (tipo, id) {
-  irPara("tela-editar");
+  irPara("editar");
 
   const formEditarMusica = document.getElementById("form-editar-musica");
   const formEditarAlbum = document.getElementById("form-editar-album");
@@ -109,7 +115,7 @@ window.renderizarEdicaoParte2 = function (tipo, id) {
     document.getElementById("editar-musica-duracao").value = musica.duration;
     document.getElementById("editar-musica-imagem").value = musica.image;
 
-    formEditarMusica.style.display = "block";
+    formEditarMusica.style.display = "flex";
   }
 
   if (tipo === "album") {
@@ -123,7 +129,7 @@ window.renderizarEdicaoParte2 = function (tipo, id) {
     document.getElementById("editar-album-ano").value = album.releaseYear;
     document.getElementById("editar-album-capa").value = album.image;
 
-    formEditarAlbum.style.display = "block";
+    formEditarAlbum.style.display = "flex";
   }
 };
 
@@ -144,8 +150,8 @@ document.getElementById("form-editar-musica").addEventListener("submit", (event)
   musica.duration = Number(document.getElementById("editar-musica-duracao").value);
   musica.image = document.getElementById("editar-musica-imagem").value.trim();
 
-  EscutifyApp.renderizarCatalogoMusicas();
-  irPara("tela-musicas");
+  salvar();
+  irPara("musicas");
 });
 
 // ---------- SALVAR EDIÇÃO DO ÁLBUM ----------
@@ -163,9 +169,8 @@ document.getElementById("form-editar-album").addEventListener("submit", (event) 
   album.image = document.getElementById("editar-album-capa").value.trim();
 
   preencherSelectAlbums();
-  EscutifyApp.renderizarCatalogoAlbuns();
-  EscutifyApp.renderizarCatalogoMusicas();
-  irPara("tela-albuns");
+  salvar();
+  irPara("albuns");
 });
 
 // ---------- EXCLUIR MÚSICA ----------
@@ -180,8 +185,8 @@ document.getElementById("btn-excluir-musica").addEventListener("click", () => {
 
   lista.splice(posicao, 1);
 
-  EscutifyApp.renderizarCatalogoMusicas();
-  irPara("tela-musicas");
+  salvar();
+  irPara("musicas");
 });
 
 // ---------- EXCLUIR ÁLBUM ----------
@@ -204,10 +209,10 @@ document.getElementById("btn-excluir-album").addEventListener("click", () => {
   });
 
   preencherSelectAlbums();
-  EscutifyApp.renderizarCatalogoAlbuns();
-  EscutifyApp.renderizarCatalogoMusicas();
-  irPara("tela-albuns");
+  salvar();
+  irPara("albuns");
 });
+
 // ---------- BOTÃO EDITAR DA NAVBAR ----------
 function preencherSeletorEdicao() {
   const tipo = document.getElementById("editar-tipo").value;
@@ -225,13 +230,10 @@ function preencherSeletorEdicao() {
 }
 
 document.getElementById("btn-editar").addEventListener("click", () => {
-  irPara("tela-editar");
+  irPara("editar");
 
   document.getElementById("form-editar-musica").style.display = "none";
   document.getElementById("form-editar-album").style.display = "none";
-
-  document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("ativo"));
-  document.getElementById("btn-editar").classList.add("ativo");
 
   preencherSeletorEdicao();
 });
@@ -245,6 +247,8 @@ document.getElementById("btn-carregar-edicao").addEventListener("click", () => {
 
   window.renderizarEdicaoParte2(tipo, id);
 });
+
+// tira o destaque do Editar quando outro botão do menu é clicado
 document.querySelectorAll(".nav-btn, #nav-inicio").forEach((elemento) => {
   if (elemento.id !== "btn-editar") {
     elemento.addEventListener("click", () => {
