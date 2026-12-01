@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Escutify</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="cadastro.css" />
 </head>
+
 <body>
   <header class="navbar">
     <div class="navbar-esquerda">
@@ -13,14 +16,11 @@
       <button type="button" id="btn-inicio" class="nav-btn ativo">Início</button>
       <button type="button" id="btn-albuns" class="nav-btn">Álbuns</button>
       <button type="button" id="btn-cadastrar" class="nav-btn">Cadastrar</button>
+      <button type="button" id="btn-editar" class="nav-btn">Editar</button>
 
       <div class="barra-pesquisa">
-        <input
-          type="text"
-          id="input-pesquisa"
-          placeholder="O que você quer ouvir?"
-          aria-label="Pesquisar músicas ou álbuns"
-        />
+        <input type="text" id="input-pesquisa" placeholder="O que você quer ouvir?"
+          aria-label="Pesquisar músicas ou álbuns" />
       </div>
     </div>
 
@@ -60,20 +60,187 @@
       </div>
     </section>
 
-    <!-- TELA 3: Cadastrar música ou álbum (Parte 2) -->
+  
     <section id="tela-cadastro" data-tela="cadastro" style="display: none;">
-      <div class="aviso-integracao">
-        <h2>Cadastrar música ou álbum</h2>
-        <p>Espaço reservado para a <strong>Parte 2</strong> implementar os formulários de cadastro de músicas e álbuns.</p>
-      </div>
+      <h2>Cadastrar</h2>
+
+      <form id="form-musica">
+        <h3>Nova música</h3>
+
+        <div class="campo">
+          <label for="musica-titulo">Título</label>
+          <input type="text" id="musica-titulo" placeholder="Ex.: Get Lucky" required />
+        </div>
+
+        <div class="campo">
+          <label for="musica-artista">Artista</label>
+          <input type="text" id="musica-artista" placeholder="Ex.: Daft Punk" required />
+        </div>
+
+        <div class="campo">
+          <label for="musica-album">Álbum</label>
+          <select id="musica-album">
+            <option value="">Sem álbum</option>
+          </select>
+        </div>
+
+        <div class="linha-dupla">
+          <div class="campo">
+            <label for="musica-genero">Gênero</label>
+            <input type="text" id="musica-genero" placeholder="Ex.: Disco" required />
+          </div>
+          <div class="campo">
+            <label for="musica-duracao">Duração (segundos)</label>
+            <input type="number" id="musica-duracao" placeholder="Ex.: 369" required />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="musica-imagem">Imagem (caminho ou link)</label>
+          <input type="text" id="musica-imagem" placeholder="Ex.: /images/get-lucky.jpg" />
+        </div>
+
+        <div class="acoes">
+          <button type="submit" class="btn-salvar">Cadastrar música</button>
+        </div>
+      </form>
+
+      <form id="form-album">
+        <h3>Novo álbum</h3>
+
+        <div class="campo">
+          <label for="album-titulo">Título</label>
+          <input type="text" id="album-titulo" placeholder="Ex.: After Hours" required />
+        </div>
+
+        <div class="campo">
+          <label for="album-artista">Artista</label>
+          <input type="text" id="album-artista" placeholder="Ex.: The Weeknd" required />
+        </div>
+
+        <div class="linha-dupla">
+          <div class="campo">
+            <label for="album-genero">Gênero</label>
+            <input type="text" id="album-genero" placeholder="Ex.: Synth-Pop" required />
+          </div>
+          <div class="campo">
+            <label for="album-ano">Ano de lançamento</label>
+            <input type="number" id="album-ano" placeholder="Ex.: 2020" required />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="album-capa">Capa (caminho ou link)</label>
+          <input type="text" id="album-capa" placeholder="Ex.: /images/after-hours.jpg" />
+        </div>
+
+        <div class="acoes">
+          <button type="submit" class="btn-salvar">Cadastrar álbum</button>
+        </div>
+      </form>
     </section>
 
     <!-- TELA 4: Editar música ou álbum (Parte 2) -->
     <section id="tela-editar" data-tela="editar" style="display: none;">
-      <div class="aviso-integracao">
-        <h2>Editar música ou álbum</h2>
-        <p>Espaço reservado para a <strong>Parte 2</strong> implementar a edição e exclusão de músicas e álbuns.</p>
+      <h2>Editar</h2>
+
+      <div id="seletor-edicao">
+        <div class="campo">
+          <label for="editar-tipo">O que editar</label>
+          <select id="editar-tipo">
+            <option value="musica">Música</option>
+            <option value="album">Álbum</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="editar-item">Item</label>
+          <select id="editar-item"></select>
+        </div>
+
+        <button type="button" id="btn-carregar-edicao" class="btn-carregar">Carregar</button>
       </div>
+
+      <form id="form-editar-musica" style="display: none;">
+        <h3>Editar música</h3>
+
+        <input type="hidden" id="editar-musica-id" />
+
+        <div class="campo">
+          <label for="editar-musica-titulo">Título</label>
+          <input type="text" id="editar-musica-titulo" placeholder="Título" required />
+        </div>
+
+        <div class="campo">
+          <label for="editar-musica-artista">Artista</label>
+          <input type="text" id="editar-musica-artista" placeholder="Artista" required />
+        </div>
+
+        <div class="campo">
+          <label for="editar-musica-album">Álbum</label>
+          <select id="editar-musica-album">
+            <option value="">Sem álbum</option>
+          </select>
+        </div>
+
+        <div class="linha-dupla">
+          <div class="campo">
+            <label for="editar-musica-genero">Gênero</label>
+            <input type="text" id="editar-musica-genero" placeholder="Gênero" required />
+          </div>
+          <div class="campo">
+            <label for="editar-musica-duracao">Duração (segundos)</label>
+            <input type="number" id="editar-musica-duracao" placeholder="Duração" required />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="editar-musica-imagem">Imagem (caminho ou link)</label>
+          <input type="text" id="editar-musica-imagem" placeholder="Caminho da imagem" />
+        </div>
+
+        <div class="acoes">
+          <button type="submit" class="btn-salvar">Salvar alterações</button>
+          <button type="button" id="btn-excluir-musica" class="btn-excluir">Excluir música</button>
+        </div>
+      </form>
+
+      <form id="form-editar-album" style="display: none;">
+        <h3>Editar álbum</h3>
+
+        <input type="hidden" id="editar-album-id" />
+
+        <div class="campo">
+          <label for="editar-album-titulo">Título</label>
+          <input type="text" id="editar-album-titulo" placeholder="Título" required />
+        </div>
+
+        <div class="campo">
+          <label for="editar-album-artista">Artista</label>
+          <input type="text" id="editar-album-artista" placeholder="Artista" required />
+        </div>
+
+        <div class="linha-dupla">
+          <div class="campo">
+            <label for="editar-album-genero">Gênero</label>
+            <input type="text" id="editar-album-genero" placeholder="Gênero" required />
+          </div>
+          <div class="campo">
+            <label for="editar-album-ano">Ano de lançamento</label>
+            <input type="number" id="editar-album-ano" placeholder="Ano" required />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="editar-album-capa">Capa (caminho ou link)</label>
+          <input type="text" id="editar-album-capa" placeholder="Caminho da capa" />
+        </div>
+
+        <div class="acoes">
+          <button type="submit" class="btn-salvar">Salvar alterações</button>
+          <button type="button" id="btn-excluir-album" class="btn-excluir">Excluir álbum</button>
+        </div>
+      </form>
     </section>
 
     <!-- TELA 5 e 6: Detalhes e Avaliações (Parte 3) -->
@@ -84,5 +251,7 @@
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="cadastro.js"></script>
 </body>
+
 </html>
